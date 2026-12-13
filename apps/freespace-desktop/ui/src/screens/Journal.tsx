@@ -286,39 +286,39 @@ export function Journal() {
       // Every column takes a share of the free width, so the table fills the
       // panel without one huge empty last column. `210px` is what
       // `DD.MM.YYYY HH:MM` needs at the table font size.
-      width: 'minmax(210px, 1fr)',
+      width: 'minmax(180px, 1fr)',
       render: (row) => formatDateTimeShort(row.occurred_at),
     },
     {
       id: 'kind',
       header: t('journal.kind_label'),
-      width: 'minmax(200px, 1.6fr)',
+      width: 'minmax(150px, 1.6fr)',
       render: (row) => t(`journal.kind.${row.kind}`),
     },
     {
       id: 'targets',
       header: t('journal.targets'),
-      width: 'minmax(100px, 0.8fr)',
+      width: 'minmax(90px, 0.8fr)',
       align: 'end',
       render: (row) => formatNumber(row.targets_count, language),
     },
     {
       id: 'size',
       header: t('top.size'),
-      width: 'minmax(120px, 0.9fr)',
+      width: 'minmax(110px, 0.9fr)',
       align: 'end',
       render: (row) => formatBytes(row.total_size, units),
     },
     {
       id: 'result',
       header: t('journal.result_label'),
-      width: 'minmax(140px, 1fr)',
+      width: 'minmax(130px, 1fr)',
       render: (row) => <ResultBadge result={row.result} />,
     },
     {
       id: 'user',
       header: t('journal.user'),
-      width: 'minmax(160px, 1.2fr)',
+      width: 'minmax(140px, 1.2fr)',
       render: (row) => row.user,
     },
   ];

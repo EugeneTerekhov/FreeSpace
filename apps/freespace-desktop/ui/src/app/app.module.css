@@ -26,7 +26,7 @@
   background: var(--fs-accent);
   box-shadow: var(--fs-ring-accent);
   color: var(--fs-accent-ink);
-  font-size: var(--fs-text-snug);
+  font-size: var(--fs-font-size-snug);
   font-weight: var(--fs-weight-semibold);
   text-decoration: none;
   transform: translateY(-300%);
@@ -114,7 +114,7 @@
 
 .navGroupLabel {
   padding: 0 10px 4px;
-  font-size: var(--fs-text-2xs);
+  font-size: var(--fs-font-size-2xs);
   font-weight: var(--fs-weight-semibold);
   letter-spacing: var(--fs-tracking-caps);
   text-transform: uppercase;
@@ -144,7 +144,7 @@
   border-radius: var(--fs-radius-md);
   background: transparent;
   color: var(--fs-text-muted);
-  font-size: var(--fs-text-snug);
+  font-size: var(--fs-font-size-snug);
   letter-spacing: -0.005em;
   text-align: left;
   white-space: nowrap;
@@ -208,7 +208,7 @@
 
 .navBadge {
   font-family: var(--fs-font-mono);
-  font-size: var(--fs-text-2xs);
+  font-size: var(--fs-font-size-2xs);
   letter-spacing: var(--fs-tracking-mono);
   color: var(--fs-text-subtle);
 }
@@ -274,6 +274,17 @@
   background: var(--fs-panel-glow), var(--fs-surface);
 }
 
+/* Shortcut hint on the command button; the app is Windows-only. */
+.hotkey {
+  padding: 1px 5px;
+  border: 1px solid var(--fs-line);
+  border-radius: var(--fs-radius-sm);
+  color: var(--fs-text-subtle);
+  font-family: var(--fs-font-mono);
+  font-size: var(--fs-font-size-2xs);
+  line-height: 1.2;
+}
+
 .headerText {
   display: flex;
   align-items: center;
@@ -330,7 +341,7 @@
   background: var(--fs-surface);
   color: var(--fs-text-subtle);
   font-family: var(--fs-font-mono);
-  font-size: var(--fs-text-2xs);
+  font-size: var(--fs-font-size-2xs);
   letter-spacing: 0.015em;
 }
 
@@ -354,7 +365,7 @@
   list-style: none;
   color: var(--fs-text-muted);
   font-family: var(--fs-font-mono);
-  font-size: var(--fs-text-xs);
+  font-size: var(--fs-font-size-xs);
   letter-spacing: var(--fs-tracking-mono);
 }
 

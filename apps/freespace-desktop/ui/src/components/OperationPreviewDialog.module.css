@@ -6,7 +6,7 @@
 
 .summary {
   margin: 0;
-  font-size: var(--fs-text-md);
+  font-size: var(--fs-font-size-md);
 }
 
 .modes {
@@ -51,7 +51,7 @@
 .table td {
   padding: var(--fs-space-2) calc(var(--fs-table-gap) / 2);
   border-bottom: 1px solid var(--fs-line-faint);
-  font-size: var(--fs-text-sm);
+  font-size: var(--fs-font-size-sm);
   text-align: start;
   vertical-align: top;
 }

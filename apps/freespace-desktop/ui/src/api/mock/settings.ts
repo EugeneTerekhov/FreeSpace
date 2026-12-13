@@ -442,8 +442,8 @@ export function registerSettingsMocks(register: MockRegister): void {
 
   register('about_info', (): AboutInfo => {
     return {
-      version: '1.1.0',
-      build: 'mock-002',
+      version: '2.1.0',
+      build: 'mock',
       webview_version: '130.0.2849.68',
       licenses: licenses(),
       data_dir: 'C:\\FreeSpace\\data',

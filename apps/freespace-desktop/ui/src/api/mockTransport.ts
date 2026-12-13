@@ -100,7 +100,9 @@ function bootSettings(): Partial<UiSettings> {
 
 function defaultSettings(): UiSettings {
   return {
-    theme: 'dark',
+    // The browser preview and tests start on the system preference, the same
+    // default the settings screen shows and `boot.js` applies before paint.
+    theme: 'system',
     language: 'ru',
     density: 'comfortable',
     units: 'binary',
@@ -1057,7 +1059,7 @@ export class MockTransport implements Transport {
   private bootstrap(): AppBootstrap {
     return {
       ipc_version: 1,
-      app_version: '1.3.0',
+      app_version: '2.1.0',
       os: 'windows',
       webview_version: '130.0.2849.68',
       settings: this.settings,
@@ -1071,7 +1073,7 @@ export class MockTransport implements Transport {
       },
       capabilities: this.capabilities(),
       about: {
-        version: '1.3.0',
+        version: '2.1.0',
         build: 'mock',
         webview_version: '130.0.2849.68',
         licenses: [

@@ -48,7 +48,7 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  font-size: var(--fs-text-xs);
+  font-size: var(--fs-font-size-xs);
   font-weight: var(--fs-weight-medium);
 }
 
@@ -66,7 +66,7 @@
   overflow: hidden;
   color: var(--fs-text-subtle);
   font-family: var(--fs-font-mono);
-  font-size: var(--fs-text-2xs);
+  font-size: var(--fs-font-size-2xs);
   line-height: 13px;
   overflow-wrap: anywhere;
   -webkit-box-orient: vertical;
@@ -152,7 +152,7 @@
 .note {
   margin: 0;
   color: var(--fs-text-subtle);
-  font-size: var(--fs-text-2xs);
+  font-size: var(--fs-font-size-2xs);
 }
 
 .error {

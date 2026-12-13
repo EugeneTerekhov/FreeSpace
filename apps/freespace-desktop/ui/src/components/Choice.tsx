@@ -1,5 +1,6 @@
 import {
   useEffect,
+  useId,
   useRef,
   type InputHTMLAttributes,
   type ReactNode,
@@ -48,7 +49,14 @@ export interface CheckboxProps
   indeterminate?: boolean;
 }
 
-/** Native checkbox with an optional indeterminate state. */
+/**
+ * Native checkbox with an optional indeterminate state.
+ *
+ * The input is wrapped in the label, which already associates the two. A
+ * caller-supplied `id` is forwarded; when it is missing a stable generated id
+ * keeps `htmlFor`/`id` pairs explicit for assistive technology and for tests
+ * that query by label.
+ */
 export function Checkbox({
   label,
   indeterminate = false,
@@ -56,6 +64,8 @@ export function Checkbox({
   ...rest
 }: CheckboxProps) {
   const reference = useRef<HTMLInputElement>(null);
+  const generatedId = useId();
+  const fieldId = id ?? generatedId;
 
   useEffect(() => {
     if (reference.current !== null) {
@@ -64,8 +74,8 @@ export function Checkbox({
   }, [indeterminate]);
 
   return (
-    <label className={styles.checkRow} htmlFor={id}>
-      <input ref={reference} id={id} type="checkbox" {...rest} />
+    <label className={styles.checkRow} htmlFor={fieldId}>
+      <input ref={reference} id={fieldId} type="checkbox" {...rest} />
       <span>{label}</span>
     </label>
   );
@@ -78,9 +88,12 @@ export interface RadioProps
 
 /** Native radio button; group it inside a fieldset with a legend. */
 export function Radio({ label, id, ...rest }: RadioProps) {
+  const generatedId = useId();
+  const fieldId = id ?? generatedId;
+
   return (
-    <label className={styles.checkRow} htmlFor={id}>
-      <input id={id} type="radio" {...rest} />
+    <label className={styles.checkRow} htmlFor={fieldId}>
+      <input id={fieldId} type="radio" {...rest} />
       <span>{label}</span>
     </label>
   );

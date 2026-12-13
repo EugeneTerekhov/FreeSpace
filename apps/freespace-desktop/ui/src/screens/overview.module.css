@@ -2,7 +2,7 @@
 
 .volumeGrid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
   gap: var(--fs-space-4);
 }
 
@@ -25,7 +25,7 @@
 }
 
 .volumeLetter {
-  font-size: var(--fs-text-md);
+  font-size: var(--fs-font-size-md);
   font-weight: var(--fs-weight-semibold);
   font-variant-numeric: tabular-nums;
 }
@@ -36,7 +36,7 @@
   text-overflow: ellipsis;
   white-space: nowrap;
   color: var(--fs-text-muted);
-  font-size: var(--fs-text-xs);
+  font-size: var(--fs-font-size-xs);
 }
 
 .volumeBody {
@@ -64,7 +64,7 @@
   align-items: center;
   gap: var(--fs-space-4);
   flex-wrap: wrap;
-  font-size: var(--fs-text-xs);
+  font-size: var(--fs-font-size-xs);
   color: var(--fs-text-muted);
 }
 
@@ -79,7 +79,7 @@
   padding: 1px 6px;
   border: 1px solid var(--fs-line);
   border-radius: var(--fs-radius-sm);
-  font-size: var(--fs-text-2xs);
+  font-size: var(--fs-font-size-2xs);
   letter-spacing: var(--fs-tracking-caps);
   text-transform: uppercase;
   color: var(--fs-text-subtle);
@@ -94,14 +94,14 @@
   align-items: center;
   gap: var(--fs-space-4);
   flex-wrap: wrap;
-  font-size: var(--fs-text-xs);
+  font-size: var(--fs-font-size-xs);
   color: var(--fs-text-muted);
   font-variant-numeric: tabular-nums;
 }
 
 .scanPath {
   margin: 0;
-  font-size: var(--fs-text-xs);
+  font-size: var(--fs-font-size-xs);
   color: var(--fs-text-subtle);
   overflow: hidden;
   text-overflow: ellipsis;

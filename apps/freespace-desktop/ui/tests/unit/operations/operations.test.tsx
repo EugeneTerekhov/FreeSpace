@@ -388,7 +388,6 @@ describe('write monitor', () => {
 
     await user.click(screen.getByRole('button', { name: t('monitor.stop') }));
 
-    expect(await screen.findByText(t('monitor.summary'))).toBeInTheDocument();
     expect(invoke).toHaveBeenCalledWith('monitor_stop', { task_id: taskId });
     expect(screen.getAllByText(t('status.finished')).length).toBeGreaterThan(0);
   });

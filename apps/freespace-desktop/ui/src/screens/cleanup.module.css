@@ -76,7 +76,7 @@
 }
 
 .hint {
-  font-size: var(--fs-text-xs);
+  font-size: var(--fs-font-size-xs);
   color: var(--fs-text-subtle);
 }
 
@@ -133,7 +133,7 @@
   gap: var(--fs-space-4);
   padding-bottom: var(--fs-space-2);
   border-bottom: 1px solid var(--fs-line-faint);
-  font-size: var(--fs-text-xs);
+  font-size: var(--fs-font-size-xs);
 }
 
 .growthRow:last-child {

@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from 'react';
 import {
   Activity,
   BarChart3,
-  Command,
   Copy,
   FolderTree,
   HardDrive,
@@ -25,6 +24,7 @@ import type {
   UiSettings,
 } from './api/dto';
 import { AppShell, Header, Sidebar, StatusBar } from './app/AppShell';
+import styles from './app/app.module.css';
 import { CommandPalette, type PaletteCommand } from './app/CommandPalette';
 import { ErrorBoundary } from './app/ErrorBoundary';
 import { useHotkeys } from './app/hotkeys';
@@ -304,7 +304,7 @@ export function App() {
                 </IconButton>
                 <Button
                   variant="secondary"
-                  icon={<Command size={14} strokeWidth={1.6} aria-hidden="true" />}
+                  icon={<kbd className={styles.hotkey}>Ctrl K</kbd>}
                   onClick={() => {
                     setPaletteOpen(true);
                   }}

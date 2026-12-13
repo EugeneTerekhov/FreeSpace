@@ -11,7 +11,7 @@
   overflow-wrap: anywhere;
   color: var(--fs-text-subtle);
   font-family: var(--fs-font-mono);
-  font-size: var(--fs-text-2xs);
+  font-size: var(--fs-font-size-2xs);
   line-height: 15px;
 }
 
@@ -23,7 +23,7 @@
 .hint {
   margin: 0;
   color: var(--fs-text-subtle);
-  font-size: var(--fs-text-xs);
+  font-size: var(--fs-font-size-xs);
 }
 
 .preview {
@@ -43,7 +43,7 @@
 
 .meta {
   color: var(--fs-text-subtle);
-  font-size: var(--fs-text-xs);
+  font-size: var(--fs-font-size-xs);
   font-variant-numeric: tabular-nums;
 }
 
@@ -66,7 +66,7 @@
 
 .diff dt {
   color: var(--fs-text-subtle);
-  font-size: var(--fs-text-2xs);
+  font-size: var(--fs-font-size-2xs);
   letter-spacing: var(--fs-tracking-caps);
   text-transform: uppercase;
 }
@@ -74,7 +74,7 @@
 .diff dd {
   margin: 0;
   overflow-wrap: anywhere;
-  font-size: var(--fs-text-sm);
+  font-size: var(--fs-font-size-sm);
 }
 
 .list {
@@ -84,5 +84,5 @@
   margin: 0;
   padding-inline-start: var(--fs-space-5);
   color: var(--fs-text-muted);
-  font-size: var(--fs-text-xs);
+  font-size: var(--fs-font-size-xs);
 }

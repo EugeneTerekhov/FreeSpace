@@ -146,7 +146,23 @@ npm run tauri dev
 npm run typecheck
 npm run lint
 npm run test:unit
+npm run test:a11y
+npm run test:e2e
 ```
+
+Interface design audit (optional external check):
+
+```powershell
+npx -y unslop-mcp audit . --ignore playwright-report --ignore test-results --ignore blob-report
+```
+
+The Playwright reports and `node_modules` are excluded: they are generated and produce false
+findings. The audit reads files one by one and does not see the cascade, so
+`:focus-visible`/hover/active/disabled states declared once in `src/styles/global.css` and
+`src/components/kit.module.css` are not credited to markup in `.tsx`, and field labels come
+from the `Field` component rather than from the screen markup. The `SLOP-UX-003…006` and
+`SLOP-UX-009/010` rules therefore report false positives. The real interface gates are
+`test:a11y` (axe, both themes), `test:e2e`, `check:tokens` and `check:i18n`.
 
 ## 9. Troubleshooting
 

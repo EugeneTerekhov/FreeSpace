@@ -9,8 +9,8 @@
 .question {
   margin: 0;
   color: var(--fs-text);
-  font-size: var(--fs-text-sm);
-  line-height: var(--fs-text-snug);
+  font-size: var(--fs-font-size-sm);
+  line-height: var(--fs-leading-snug);
 }
 
 .details {
@@ -32,7 +32,7 @@
 
 .details dt {
   color: var(--fs-text-subtle);
-  font-size: var(--fs-text-2xs);
+  font-size: var(--fs-font-size-2xs);
   letter-spacing: var(--fs-tracking-caps);
   text-transform: uppercase;
 }
@@ -41,7 +41,7 @@
   margin: 0;
   overflow: hidden;
   color: var(--fs-text);
-  font-size: var(--fs-text-sm);
+  font-size: var(--fs-font-size-sm);
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -49,5 +49,5 @@
 .hint {
   margin: 0;
   color: var(--fs-text-subtle);
-  font-size: var(--fs-text-xs);
+  font-size: var(--fs-font-size-xs);
 }

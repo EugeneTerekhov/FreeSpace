@@ -12,7 +12,8 @@
   margin: var(--fs-space-2) 0 0;
   padding: 0;
   list-style: none;
-  max-height: 320px;
+  /* Ten complete rows: a half-clipped row at the bottom read as a layout bug. */
+  max-height: 340px;
   overflow: auto;
 }
 
@@ -22,6 +23,7 @@
   justify-content: space-between;
   gap: var(--fs-space-3);
   width: 100%;
+  min-height: 34px;
   padding: var(--fs-space-2) var(--fs-space-3);
   border: 0;
   border-radius: var(--fs-radius-sm);

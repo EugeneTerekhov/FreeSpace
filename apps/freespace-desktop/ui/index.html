@@ -7,10 +7,16 @@
     <link rel="icon" type="image/png" href="/icon.png" />
     <title>FreeSpace</title>
     <style>
+      /*
+       * Boot splash backdrop. `boot.js` sets `color-scheme` before the first
+       * paint, so the system colour is correct while the token sheets are still
+       * loading; once they load, `--fs-bg` wins and the splash matches the
+       * active theme instead of a fixed navy.
+       */
       #splash {
         position: fixed;
         inset: 0;
-        background: #05001B;
+        background: var(--fs-bg, Canvas);
         pointer-events: none;
       }
 

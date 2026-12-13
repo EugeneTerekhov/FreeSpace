@@ -45,6 +45,9 @@ export function FilterBar({
   const [minSizeMb, setMinSizeMb] = useState(
     filter.min_size === null ? '' : String(Math.round(filter.min_size / (1024 * 1024))),
   );
+  // The ten type chips are noisy on first look; keep them behind one toggle and
+  // open them when a category is already applied.
+  const [categoriesOpen, setCategoriesOpen] = useState(filter.categories.length > 0);
 
   const categoryLabelKey = (category: string) =>
     extraCategories.find((item) => item.id === category)?.labelKey ??
@@ -129,24 +132,50 @@ export function FilterBar({
           }}
         />
         <span className={styles.spacer} />
+        <Button
+          variant="ghost"
+          disabled={disabled}
+          aria-expanded={categoriesOpen}
+          onClick={() => {
+            setCategoriesOpen((open) => !open);
+          }}
+        >
+          {t('filter.categories')}
+        </Button>
         <Button variant="ghost" disabled={disabled} onClick={clear}>
           {t('filter.reset')}
         </Button>
       </div>
-      <div className={styles.row}>
-        <span className={styles.label}>{t('filter.categories')}</span>
-        {[...CATEGORIES, ...extraCategories.map((item) => item.id)].map((category) => (
-          <Chip
-            key={category}
-            selected={filter.categories.includes(category)}
-            onClick={() => {
-              toggleCategory(category);
-            }}
-          >
-            {t(categoryLabelKey(category))}
-          </Chip>
-        ))}
-      </div>
+      {categoriesOpen ? (
+        <div className={styles.row} role="group" aria-label={t('filter.categories')}>
+          {CATEGORIES.map((category) => (
+            <Chip
+              key={category}
+              selected={filter.categories.includes(category)}
+              onClick={() => {
+                toggleCategory(category);
+              }}
+            >
+              {t(categoryLabelKey(category))}
+            </Chip>
+          ))}
+        </div>
+      ) : null}
+      {extraCategories.length > 0 ? (
+        <div className={styles.row}>
+          {extraCategories.map((item) => (
+            <Chip
+              key={item.id}
+              selected={filter.categories.includes(item.id)}
+              onClick={() => {
+                toggleCategory(item.id);
+              }}
+            >
+              {t(item.labelKey)}
+            </Chip>
+          ))}
+        </div>
+      ) : null}
       {active.length > 0 ? (
         <div className={styles.row} role="group" aria-label={t('filter.active')}>
           <span className={styles.label}>{t('filter.active')}</span>

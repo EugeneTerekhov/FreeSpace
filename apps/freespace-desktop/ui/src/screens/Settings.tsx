@@ -261,7 +261,6 @@ export function SettingsPanel() {
       ) : null}
 
       <Panel
-        title={t('nav.settings')}
         actions={
           <Button variant="secondary" loading={saving} onClick={() => void reset()}>
             {t('filter.reset')}
@@ -410,6 +409,7 @@ export function SettingsPanel() {
             <Field
               id="settings-monitor-threshold"
               label={t('settings.monitor_threshold')}
+              hint={formatBytes(Number(thresholdBytes) || 0, ui.units)}
               {...(thresholdValid ? {} : { error: t('error.validation') })}
             >
               <input

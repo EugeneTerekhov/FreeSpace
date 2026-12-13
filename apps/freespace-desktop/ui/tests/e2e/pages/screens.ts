@@ -92,7 +92,8 @@ export class ScreensPage {
     const grid = this.page.getByRole('table', { name: table }).or(
       this.page.getByRole('grid', { name: table }),
     );
-    await grid.getByRole('checkbox').first().check();
+    // A row checkbox, not the header's «select all».
+    await grid.getByRole('checkbox', { name: /^Выбрано:/ }).first().check();
     const remove = this.page.getByRole('button', { name: /Удалить выбранные/ });
     await expect(remove).toBeEnabled();
     await remove.click();

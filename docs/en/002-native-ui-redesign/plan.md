@@ -251,6 +251,12 @@ Type scale (modular, ratio ~1.2, anchored at 13px):
 | `--fs-text-3xl` | `40px / 46px` | 700 | Large numbers/statistics |
 | `--fs-text-4xl` | `48px / 54px` | 700 | Large dashboard statistic |
 
+A `size/leading` pair is only valid inside the `font` shorthand. `tokens.css` therefore publishes
+every step twice: `--fs-font-size-*` and `--fs-leading-*`, with `--fs-text-*` composed from them.
+Rules that set `font-size` and `line-height` separately must use the split tokens —
+`font-size: var(--fs-text-sm)` is dropped by the browser because `15px / 20px` is not a size.
+`tests/unit/tokens.test.ts` enforces the split.
+
 Rules:
 
 - Numbers and sizes are always tabular (`font-variant-numeric: tabular-nums`; JetBrains Mono is

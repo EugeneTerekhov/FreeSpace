@@ -68,7 +68,7 @@
   align-items: center;
   gap: var(--fs-space-4);
   flex-wrap: wrap;
-  font-size: var(--fs-text-xs);
+  font-size: var(--fs-font-size-xs);
   color: var(--fs-text-muted);
 }
 
@@ -81,14 +81,14 @@
 .note {
   margin: 0;
   color: var(--fs-text-muted);
-  font-size: var(--fs-text-snug);
+  font-size: var(--fs-font-size-snug);
 }
 
 .mono {
   margin: 0;
   color: var(--fs-text);
   font-family: var(--fs-font-mono);
-  font-size: var(--fs-text-xs);
+  font-size: var(--fs-font-size-xs);
   overflow-wrap: anywhere;
 }
 
@@ -107,7 +107,7 @@
   overflow: hidden;
   color: var(--fs-text);
   font-family: var(--fs-font-mono);
-  font-size: var(--fs-text-xs);
+  font-size: var(--fs-font-size-xs);
   font-weight: var(--fs-weight-medium);
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -140,7 +140,7 @@
 .tagKey {
   margin: 0;
   color: var(--fs-text-subtle);
-  font-size: var(--fs-text-2xs);
+  font-size: var(--fs-font-size-2xs);
   font-weight: var(--fs-weight-medium);
   letter-spacing: var(--fs-tracking-caps);
   text-transform: uppercase;
@@ -158,7 +158,7 @@
 .table {
   width: 100%;
   border-collapse: collapse;
-  font-size: var(--fs-text-snug);
+  font-size: var(--fs-font-size-snug);
   font-variant-numeric: tabular-nums;
 }
 
@@ -166,7 +166,7 @@
   padding: 0 calc(var(--fs-table-gap) / 2) var(--fs-space-2);
   border-bottom: 1px solid var(--fs-line);
   color: var(--fs-text-subtle);
-  font-size: var(--fs-text-2xs);
+  font-size: var(--fs-font-size-2xs);
   font-weight: var(--fs-weight-medium);
   letter-spacing: var(--fs-tracking-caps);
   text-align: start;
@@ -195,7 +195,7 @@
   min-width: 0;
   overflow: hidden;
   font-family: var(--fs-font-mono);
-  font-size: var(--fs-text-xs);
+  font-size: var(--fs-font-size-xs);
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -215,7 +215,7 @@
 
 .definitionList dt {
   color: var(--fs-text-subtle);
-  font-size: var(--fs-text-xs);
+  font-size: var(--fs-font-size-xs);
 }
 
 .definitionList dd {
@@ -227,7 +227,7 @@
   margin: 0;
   padding-inline-start: var(--fs-space-4);
   color: var(--fs-text-muted);
-  font-size: var(--fs-text-xs);
+  font-size: var(--fs-font-size-xs);
 }
 
 .archiveName {

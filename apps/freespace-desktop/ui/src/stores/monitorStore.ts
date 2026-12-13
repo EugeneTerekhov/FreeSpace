@@ -40,7 +40,6 @@ interface MonitorState {
   loading: boolean;
   validation: string | null;
   error: UiError | null;
-  notice: string | null;
 
   setThreshold: (value: string) => void;
   setInterval: (value: string) => void;
@@ -51,7 +50,6 @@ interface MonitorState {
   setLoading: (value: boolean) => void;
   setValidation: (value: string | null) => void;
   setError: (value: UiError | null) => void;
-  setNotice: (value: string | null) => void;
 
   /** Records a freshly started session and clears the previous history. */
   beginSession: (taskId: string) => void;
@@ -81,7 +79,6 @@ const initialState = () => ({
   loading: false,
   validation: null,
   error: null,
-  notice: null,
 });
 
 /** Write-monitor session and form state shared by every screen mount. */
@@ -97,7 +94,6 @@ export const useMonitorStore = create<MonitorState>()((set, get) => ({
   setLoading: (loading) => set({ loading }),
   setValidation: (validation) => set({ validation }),
   setError: (error) => set({ error }),
-  setNotice: (notice) => set({ notice }),
 
   beginSession: (taskId) =>
     set({
@@ -108,7 +104,6 @@ export const useMonitorStore = create<MonitorState>()((set, get) => ({
       lastSequence: 0,
       validation: null,
       error: null,
-      notice: null,
     }),
   setRunning: (running) => set({ running }),
   setStatus: (status) => set({ status }),

@@ -34,5 +34,5 @@
 
 .hint {
   color: var(--fs-text-subtle);
-  font-size: var(--fs-text-sm);
+  font-size: var(--fs-font-size-sm);
 }

@@ -44,7 +44,7 @@
   --fs-success: #b8dcc0;
   --fs-danger: #f5c4b4;
   --fs-warning: #edcf92;
-  --fs-info: #b9d6da;
+  --fs-info: #bfd8cb;
 
   /* Custom select chevron: the native one hugs the right border, so the kit
    * paints its own arrow from this mask-friendly data URI. */
@@ -75,8 +75,8 @@
   --fs-warning-ring: rgb(237 207 146 / 32%);
   --fs-danger-soft: rgb(245 196 180 / 10%);
   --fs-danger-ring: rgb(245 196 180 / 32%);
-  --fs-info-soft: rgb(185 214 218 / 10%);
-  --fs-info-ring: rgb(185 214 218 / 30%);
+  --fs-info-soft: rgb(191 216 203 / 10%);
+  --fs-info-ring: rgb(191 216 203 / 30%);
 
   /* Meters, progress and the scan line: one accent, lightness carries the rest. */
   --fs-meter-gradient: var(--fs-accent);
@@ -154,7 +154,7 @@
   --fs-success: #2f6b3f;
   --fs-danger: #a8442f;
   --fs-warning: #7a5c12;
-  --fs-info: #2f5f6b;
+  --fs-info: #356255;
 
   /* Custom select chevron: the native one hugs the right border, so the kit
    * paints its own arrow from this mask-friendly data URI. */
@@ -182,8 +182,8 @@
   --fs-warning-ring: rgb(122 92 18 / 28%);
   --fs-danger-soft: rgb(168 68 47 / 10%);
   --fs-danger-ring: rgb(168 68 47 / 28%);
-  --fs-info-soft: rgb(47 95 107 / 10%);
-  --fs-info-ring: rgb(47 95 107 / 28%);
+  --fs-info-soft: rgb(53 98 85 / 10%);
+  --fs-info-ring: rgb(53 98 85 / 28%);
 
   --fs-meter-gradient: var(--fs-accent);
   --fs-meter-warning-gradient: var(--fs-warning);

@@ -142,12 +142,12 @@ export function ErrorState({ title, code, description, details, actions }: Error
       <span className={styles.errorIcon} aria-hidden="true">
         ✕
       </span>
-      {code !== undefined ? <span className={styles.errorCode}>{code}</span> : null}
       <p className={styles.emptyTitle}>{title}</p>
       {description !== undefined ? (
         <p className={styles.emptyDescription}>{description}</p>
       ) : null}
       {details !== undefined ? <code className={styles.errorDetails}>{details}</code> : null}
+      {code !== undefined ? <span className={styles.errorCode}>{code}</span> : null}
       {actions !== undefined ? <div className={styles.emptyActions}>{actions}</div> : null}
     </div>
   );

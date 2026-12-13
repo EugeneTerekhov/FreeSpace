@@ -89,7 +89,6 @@ export function Monitor() {
   const loading = useMonitorStore((state) => state.loading);
   const validation = useMonitorStore((state) => state.validation);
   const error = useMonitorStore((state) => state.error);
-  const notice = useMonitorStore((state) => state.notice);
   const { polite, assertive, announce } = useLiveAnnouncer();
   const [sort, setSort] = useState<SortState>({ key: 'date', descending: true });
   const [hoverRow, setHoverRow] = useState<{ event: MonitorEvent; anchor: RowAnchor } | null>(
@@ -286,7 +285,6 @@ export function Monitor() {
     const actions = useMonitorStore.getState();
     actions.setValidation(null);
     actions.setError(null);
-    actions.setNotice(null);
     actions.setLoading(true);
     try {
       const started = await monitorStart({
@@ -312,7 +310,6 @@ export function Monitor() {
       await monitorStop(currentTaskId);
       actions.setStatus(await monitorStatus(currentTaskId));
       actions.setRunning(false);
-      actions.setNotice(t('monitor.summary'));
     } catch (cause) {
       actions.setError(normalizeError(cause));
     } finally {
@@ -451,7 +448,8 @@ export function Monitor() {
           <div className={styles.paramGrid}>
             <Field
               id="monitor-threshold"
-              label={`${t('monitor.threshold')} (<1 GiB)`}
+              label={t('monitor.threshold')}
+              hint={formatBytes(Number(threshold) || 0, units)}
             >
               <input
                 id="monitor-threshold"
@@ -539,7 +537,6 @@ export function Monitor() {
         />
       ) : null}
 
-      {notice !== null ? <Banner tone="info">{notice}</Banner> : null}
       {folderError !== null ? <Banner tone="error">{folderError}</Banner> : null}
 
       <Panel>

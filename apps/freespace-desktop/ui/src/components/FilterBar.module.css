@@ -49,5 +49,5 @@
 
 .label {
   color: var(--fs-text-muted);
-  font-size: var(--fs-text-sm);
+  font-size: var(--fs-font-size-sm);
 }

@@ -96,7 +96,9 @@ test.describe('settings and US6 screens', () => {
     await expect(page.getByText('explorer.exe')).toBeHidden();
 
     await page.getByRole('button', { name: 'Остановить мониторинг' }).click();
-    await expect(page.getByText('Мониторинг завершён')).toBeVisible();
+    await expect(
+      page.getByRole('button', { name: 'Запустить мониторинг' }),
+    ).toBeVisible();
   });
 
   test('elevation tab explains the reason and requests administrator rights', async ({
@@ -136,8 +138,8 @@ test.describe('settings and US6 screens', () => {
     await page.getByRole('tab', { name: 'О программе' }).click();
 
     const main = page.getByRole('main');
-    await expect(main.getByText('1.1.0')).toBeVisible();
-    await expect(main.getByText('mock-002')).toBeVisible();
+    await expect(main.getByText('2.1.0')).toBeVisible();
+    await expect(main.getByText('mock')).toBeVisible();
     await expect(main.getByText('130.0.2849.68')).toBeVisible();
     await expect(main.getByText('C:\\FreeSpace\\data')).toBeVisible();
     await expect(page.getByRole('grid', { name: 'Лицензии' })).toBeVisible();

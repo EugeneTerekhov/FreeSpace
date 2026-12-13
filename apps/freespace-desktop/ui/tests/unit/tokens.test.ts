@@ -1,5 +1,5 @@
-import { readFileSync } from 'node:fs';
-import { resolve } from 'node:path';
+import { readFileSync, readdirSync } from 'node:fs';
+import { resolve, sep } from 'node:path';
 
 import { describe, expect, it } from 'vitest';
 
@@ -58,6 +58,41 @@ function contrast(foreground: string, background: string): number {
   return (lighter + 0.05) / (darker + 0.05);
 }
 
+/** Resolves `#rrggbb` or `rgb(r g b / a%)` into channels and alpha. */
+function channels(value: string): [number, number, number, number] {
+  const hex = /^#([0-9a-f]{6})$/i.exec(value);
+  if (hex?.[1] !== undefined) {
+    const raw = Number.parseInt(hex[1], 16);
+    return [(raw >> 16) & 0xff, (raw >> 8) & 0xff, raw & 0xff, 1];
+  }
+
+  const rgb = /^rgb\(\s*(\d+)\s+(\d+)\s+(\d+)\s*(?:\/\s*([\d.]+)%\s*)?\)$/i.exec(
+    value,
+  );
+  if (rgb !== null) {
+    return [
+      Number(rgb[1]),
+      Number(rgb[2]),
+      Number(rgb[3]),
+      rgb[4] === undefined ? 1 : Number(rgb[4]) / 100,
+    ];
+  }
+
+  throw new Error(`unsupported colour: ${value}`);
+}
+
+/** Composites a translucent wash over an opaque surface as `#rrggbb`. */
+function blend(top: string, bottom: string): string {
+  const [red, green, blue, alpha] = channels(top);
+  const [baseRed, baseGreen, baseBlue] = channels(bottom);
+  const mix = (channel: number, base: number) =>
+    Math.round(channel * alpha + base * (1 - alpha))
+      .toString(16)
+      .padStart(2, '0');
+
+  return `#${mix(red, baseRed)}${mix(green, baseGreen)}${mix(blue, baseBlue)}`;
+}
+
 const PAIRS: [string, string, number][] = [
   ['--fs-text', '--fs-bg', 4.5],
   ['--fs-text', '--fs-surface', 4.5],
@@ -88,6 +123,18 @@ describe('design tokens', () => {
           `${theme} ${foreground} on ${background}: ${ratio.toFixed(2)}`,
         ).toBeGreaterThanOrEqual(minimum);
       }
+    });
+
+    it(`${theme}: the tree share fill keeps row text at WCAG AA`, () => {
+      const fill = variablesInTheme.get('--fs-tree-fill-strong');
+      const surface = variablesInTheme.get('--fs-surface');
+      const text = variablesInTheme.get('--fs-text');
+      expect(fill, '--fs-tree-fill-strong is missing').toBeDefined();
+      expect(surface, '--fs-surface is missing').toBeDefined();
+      expect(text, '--fs-text is missing').toBeDefined();
+
+      const ratio = contrast(text ?? '#000', blend(fill ?? '#000', surface ?? '#fff'));
+      expect(ratio, `${theme} tree fill: ${ratio.toFixed(2)}`).toBeGreaterThanOrEqual(4.5);
     });
 
     it(`${theme}: defines the full surface palette`, () => {
@@ -124,3 +171,67 @@ describe('design tokens', () => {
     }
   });
 });
+
+/**
+ * The `--fs-text-*` tokens are `size/leading` pairs, which only the `font`
+ * shorthand can consume. Every other property needs the split tokens, so this
+ * suite reads the stylesheets instead of trusting the call sites: a pair used as
+ * a length resolves to an invalid value and is dropped by the browser.
+ */
+describe('typography token usage', () => {
+  const stylesRoot = resolve(process.cwd(), 'src');
+
+  function stylesheets(directory: string): string[] {
+    return readdirSync(directory, { withFileTypes: true, recursive: true })
+      .filter((entry) => entry.isFile() && entry.name.endsWith('.css'))
+      .map((entry) => resolve(entry.parentPath, entry.name))
+      .filter((file) => !file.includes(`${'i18n'}${sep}generated`));
+  }
+
+  const files = stylesheets(stylesRoot);
+
+  it('finds the application stylesheets', () => {
+    expect(files.length).toBeGreaterThan(20);
+  });
+
+  it('never uses a size/leading pair outside the font shorthand', () => {
+    const offenders: string[] = [];
+
+    for (const file of files) {
+      const css = readFileSync(file, 'utf8');
+      for (const match of css.matchAll(
+        /(?:^|[;{\s])([a-z-]+)\s*:\s*[^;{}]*var\(--fs-text-(?!muted\b|subtle\b)[\w-]+\)/g,
+      )) {
+        const property = match[1];
+        if (property !== 'font') {
+          offenders.push(`${file}: ${property}: var(--fs-text-*)`);
+        }
+      }
+    }
+
+    expect(offenders).toEqual([]);
+  });
+
+  it('publishes a size and a leading for every scale step', () => {
+    const declared = new Set(
+      [...tokensCss.matchAll(/(--fs-(?:font-size|leading)-[\w-]+)\s*:/g)].map(
+        (match) => match[1] ?? '',
+      ),
+    );
+    const referenced = new Set<string>();
+
+    for (const file of files) {
+      const css = readFileSync(file, 'utf8');
+      for (const match of css.matchAll(/var\((--fs-(?:font-size|leading)-[\w-]+)\)/g)) {
+        const token = match[1];
+        if (token !== undefined) referenced.add(token);
+      }
+    }
+
+    expect(referenced.size).toBeGreaterThan(10);
+    for (const token of referenced) {
+      expect(declared.has(token), `${token} is referenced but not declared`).toBe(true);
+    }
+  });
+});
+

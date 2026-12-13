@@ -146,7 +146,23 @@ npm run tauri dev
 npm run typecheck
 npm run lint
 npm run test:unit
+npm run test:a11y
+npm run test:e2e
 ```
+
+Дизайн-аудит интерфейса (необязательная внешняя проверка):
+
+```powershell
+npx -y unslop-mcp audit . --ignore playwright-report --ignore test-results --ignore blob-report
+```
+
+Отчёты Playwright и `node_modules` исключаются: они генерируются и дают ложные находки.
+Аудит читает файлы по отдельности и не видит каскад, поэтому состояния
+`:focus-visible`/hover/active/disabled, объявленные один раз в `src/styles/global.css` и
+`src/components/kit.module.css`, не засчитываются разметке в `.tsx`; метки полей задаёт
+компонент `Field`, а не разметка экрана. Правила `SLOP-UX-003…006` и `SLOP-UX-009/010`
+поэтому срабатывают ложно. Реальные ворота интерфейса — `test:a11y` (axe, обе темы),
+`test:e2e`, `check:tokens` и `check:i18n`.
 
 ## 9. Частые проблемы
 

@@ -343,6 +343,7 @@ describe('absorbed analysis screens', () => {
     expect(screen.getByRole('region', { name: 'Фильтры' })).toBeInTheDocument();
     await user.type(screen.getByRole('searchbox', { name: 'Текст' }), 'a');
     expect(changed).toContain('a');
+    await user.click(screen.getByRole('button', { name: 'Категории' }));
     await user.click(screen.getByRole('button', { name: 'Видео' }));
     expect(changed.length).toBeGreaterThan(1);
   });

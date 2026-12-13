@@ -72,21 +72,22 @@ export function Elevation() {
     }
   };
 
-  const reasonText =
-    status?.reason_key === null || status?.reason_key === undefined
-      ? t('elevation.intro')
-      : t(status.reason_key) === status.reason_key
-        ? t('elevation.intro')
-        : t(status.reason_key);
+  const reasonKey = status?.reason_key ?? null;
+  // The protected-path hint is repeated below; only a specific reason (for
+  // example the MFT requirement) adds information of its own.
+  const specificReason =
+    reasonKey !== null &&
+    reasonKey !== 'elevation.protected_hint' &&
+    reasonKey !== 'elevation.intro'
+      ? reasonKey
+      : null;
 
   const restartDisabled =
     status === null || status.elevated || !status.can_elevate || loading;
 
   return (
     <div className={local.page}>
-      <Panel title={t('elevation.reason')} hint={t('elevation.intro')}>
-        <p className={local.note}>{reasonText}</p>
-
+      <Panel title={t('nav.elevation')} hint={t('elevation.intro')}>
         {loading ? (
           <Loading label={t('common.loading')} rows={2} />
         ) : null}
@@ -117,6 +118,9 @@ export function Elevation() {
                 </Badge>
               )}
             </div>
+          )}
+          {specificReason === null ? null : (
+            <p className={local.note}>{t(specificReason)}</p>
           )}
           {denied ? <Banner tone="warning">{t('elevation.declined')}</Banner> : null}
         </div>

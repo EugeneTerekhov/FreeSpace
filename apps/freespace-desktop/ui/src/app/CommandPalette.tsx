@@ -2,6 +2,7 @@ import { useState, type KeyboardEvent } from 'react';
 
 import { cx } from '../lib/cx';
 import { Dialog } from '../components/Dialog';
+import { t } from '../i18n';
 import styles from './palette.module.css';
 
 export interface PaletteCommand {
@@ -78,7 +79,7 @@ export function CommandPalette({
   };
 
   return (
-    <Dialog open={open} title="Command palette" onClose={onClose}>
+    <Dialog open={open} title={t('palette.title')} onClose={onClose}>
       <input
         className={styles.input}
         aria-label={placeholder}

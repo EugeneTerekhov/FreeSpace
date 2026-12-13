@@ -35,7 +35,7 @@
 
 .headerCell {
   font-family: var(--fs-font-mono);
-  font-size: var(--fs-text-2xs);
+  font-size: var(--fs-font-size-2xs);
   font-weight: var(--fs-weight-medium);
   text-transform: uppercase;
   letter-spacing: var(--fs-tracking-caps);
@@ -99,7 +99,7 @@
   align-items: center;
   border-bottom: 1px solid var(--fs-line-faint);
   color: var(--fs-text);
-  font-size: var(--fs-text-snug);
+  font-size: var(--fs-font-size-snug);
   cursor: default;
   transition: background var(--fs-motion-hover) var(--fs-ease);
 }

@@ -301,7 +301,7 @@ function ExportForm({
               <li key={section}>{t(`export.section.${section}`)}</li>
             ))}
           </ul>
-          <p className={local.metaRow}>
+          <div className={local.metaRow}>
             <span>
               {preview.row_estimate === null
                 ? t('scan.objects', { count: t('metadata.none') })
@@ -316,7 +316,7 @@ function ExportForm({
             </span>
             <span>{formatBytes(preview.on_disk_bytes, units)}</span>
             <span>{formatBytes(preview.physical_bytes, units)}</span>
-          </p>
+          </div>
           {preview.warnings.length > 0 ? (
             <ul className={local.warnings}>
               {preview.warnings.map((warning) => (

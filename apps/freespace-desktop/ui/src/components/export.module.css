@@ -13,10 +13,11 @@
 }
 
 .intro {
+  max-width: 65ch;
   margin: 0;
   color: var(--fs-text-muted);
-  font-size: var(--fs-text-sm);
-  line-height: var(--fs-text-sm);
+  font-size: var(--fs-font-size-sm);
+  line-height: var(--fs-leading-sm);
 }
 
 .grid {
@@ -34,7 +35,7 @@
   border: 1px solid var(--fs-line);
   border-radius: var(--fs-radius-sm);
   font-family: var(--fs-font-mono);
-  font-size: var(--fs-text-xs);
+  font-size: var(--fs-font-size-xs);
   font-variant-numeric: tabular-nums;
 }
 
@@ -56,7 +57,7 @@
 .legend {
   padding: 0 var(--fs-space-1);
   color: var(--fs-text-subtle);
-  font-size: var(--fs-text-2xs);
+  font-size: var(--fs-font-size-2xs);
   font-weight: var(--fs-weight-medium);
   letter-spacing: var(--fs-tracking-caps);
   text-transform: uppercase;
@@ -96,7 +97,7 @@
 }
 
 .sectionTitle {
-  font-size: var(--fs-text-xs);
+  font-size: var(--fs-font-size-xs);
   font-weight: var(--fs-weight-semibold);
   color: var(--fs-text);
 }
@@ -105,7 +106,7 @@
   margin: 0;
   color: var(--fs-text);
   font-family: var(--fs-font-mono);
-  font-size: var(--fs-text-xs);
+  font-size: var(--fs-font-size-xs);
   overflow-wrap: anywhere;
 }
 
@@ -123,7 +124,7 @@
   border: 1px solid var(--fs-line);
   border-radius: var(--fs-radius-sm);
   color: var(--fs-text-muted);
-  font-size: var(--fs-text-2xs);
+  font-size: var(--fs-font-size-2xs);
 }
 
 .metaRow {
@@ -133,7 +134,7 @@
   flex-wrap: wrap;
   margin: 0;
   color: var(--fs-text-muted);
-  font-size: var(--fs-text-xs);
+  font-size: var(--fs-font-size-xs);
   font-variant-numeric: tabular-nums;
 }
 
@@ -141,7 +142,7 @@
   margin: 0;
   padding-left: var(--fs-space-5);
   color: var(--fs-text-muted);
-  font-size: var(--fs-text-xs);
+  font-size: var(--fs-font-size-xs);
 }
 
 @media (max-width: 720px) {

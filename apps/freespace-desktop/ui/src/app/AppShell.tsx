@@ -257,7 +257,7 @@ export function Breadcrumbs({ items }: { items: Crumb[] }) {
                     <span>{item.label}</span>
                   )}
                   <span className={styles.crumbSeparator} aria-hidden="true">
-                    /
+                    ›
                   </span>
                 </>
               )}

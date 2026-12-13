@@ -10,6 +10,8 @@
   display: flex;
   flex-direction: column;
   gap: var(--fs-space-4);
+  /* Controls read better when they are not stretched across the whole shell. */
+  max-width: 820px;
 }
 
 .panelGrid {
@@ -44,7 +46,7 @@
 .sectionTitle {
   margin: 0;
   color: var(--fs-text-subtle);
-  font-size: var(--fs-text-2xs);
+  font-size: var(--fs-font-size-2xs);
   font-weight: var(--fs-weight-semibold);
   letter-spacing: var(--fs-tracking-caps);
   text-transform: uppercase;
@@ -76,7 +78,7 @@ textarea.control {
   min-height: calc(var(--fs-row-comfortable) * 3);
   resize: vertical;
   font-family: var(--fs-font-mono);
-  font-size: var(--fs-text-xs);
+  font-size: var(--fs-font-size-xs);
 }
 
 .number {
@@ -88,13 +90,13 @@ textarea.control {
 .note {
   margin: 0;
   color: var(--fs-text-muted);
-  font-size: var(--fs-text-sm);
-  line-height: var(--fs-text-sm);
+  font-size: var(--fs-font-size-sm);
+  line-height: var(--fs-leading-sm);
 }
 
 .hint {
   color: var(--fs-text-subtle);
-  font-size: var(--fs-text-xs);
+  font-size: var(--fs-font-size-xs);
 }
 
 .code {
@@ -104,14 +106,14 @@ textarea.control {
   border: 1px solid var(--fs-line);
   border-radius: var(--fs-radius-sm);
   font-family: var(--fs-font-mono);
-  font-size: var(--fs-text-xs);
+  font-size: var(--fs-font-size-xs);
   font-variant-numeric: tabular-nums;
   overflow-wrap: anywhere;
 }
 
 .mono {
   font-family: var(--fs-font-mono);
-  font-size: var(--fs-text-xs);
+  font-size: var(--fs-font-size-xs);
   font-variant-numeric: tabular-nums;
 }
 
@@ -152,7 +154,7 @@ textarea.control {
   margin: 0;
   padding-left: var(--fs-space-5);
   color: var(--fs-text-muted);
-  font-size: var(--fs-text-sm);
+  font-size: var(--fs-font-size-sm);
 }
 
 .footer {
@@ -172,7 +174,7 @@ textarea.control {
 
 .specTerm {
   color: var(--fs-text-subtle);
-  font-size: var(--fs-text-2xs);
+  font-size: var(--fs-font-size-2xs);
   font-weight: var(--fs-weight-medium);
   letter-spacing: var(--fs-tracking-caps);
   text-transform: uppercase;
@@ -181,7 +183,7 @@ textarea.control {
 .specValue {
   margin: 0;
   color: var(--fs-text);
-  font-size: var(--fs-text-sm);
+  font-size: var(--fs-font-size-sm);
   font-variant-numeric: tabular-nums;
   overflow-wrap: anywhere;
 }

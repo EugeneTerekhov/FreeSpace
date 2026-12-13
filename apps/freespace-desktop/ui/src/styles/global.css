@@ -120,6 +120,29 @@ button {
   cursor: pointer;
 }
 
+/*
+ * Baseline press and blocking feedback for plain controls.
+ *
+ * Screens use the kit (`Button`, `IconButton`, `Select`), which declares its own
+ * hover/active/disabled rules and wins on specificity. A bare <button> or a kit
+ * control without an active rule would otherwise look inert on press, so the
+ * shared layer guarantees feedback without shifting layout: the transform does
+ * not touch flow and needs no transition to stay reduced-motion safe.
+ */
+button:not(:disabled):active {
+  transform: translateY(1px);
+}
+
+button:disabled,
+button[aria-disabled="true"] {
+  cursor: not-allowed;
+}
+
+a[aria-disabled="true"] {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
 a {
   color: var(--fs-accent-strong);
 }
@@ -175,13 +198,6 @@ a {
 /* Numbers keep a fixed advance width everywhere: sizes, counts, timings. */
 .fs-num {
   font-variant-numeric: tabular-nums;
-}
-
-/* Large headline ink; used sparingly for the biggest single number on a screen. */
-.fs-gradient-text {
-  background: var(--fs-gradient-text);
-  background-clip: text;
-  color: transparent;
 }
 
 /*

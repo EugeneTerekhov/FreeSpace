@@ -39,9 +39,9 @@
   background: transparent;
   color: inherit;
   font-family: inherit;
-  font-size: var(--fs-text-sm);
+  font-size: var(--fs-font-size-sm);
   font-weight: var(--fs-weight-regular);
-  line-height: var(--fs-text-sm);
+  line-height: var(--fs-leading-sm);
   text-align: left;
   cursor: pointer;
 }

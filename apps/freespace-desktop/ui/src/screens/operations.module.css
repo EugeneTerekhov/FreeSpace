@@ -66,7 +66,7 @@ textarea.control {
   min-height: calc(var(--fs-row-comfortable) * 3);
   resize: vertical;
   font-family: var(--fs-font-mono);
-  font-size: var(--fs-text-xs);
+  font-size: var(--fs-font-size-xs);
 }
 
 .inline {
@@ -81,13 +81,13 @@ textarea.control {
 .note {
   margin: 0;
   color: var(--fs-text-muted);
-  font-size: var(--fs-text-sm);
+  font-size: var(--fs-font-size-sm);
 }
 
 .hint {
   margin: 0;
   color: var(--fs-text-subtle);
-  font-size: var(--fs-text-xs);
+  font-size: var(--fs-font-size-xs);
 }
 
 .mono {
@@ -116,7 +116,7 @@ textarea.control {
   gap: var(--fs-space-2) var(--fs-space-4);
   margin: 0;
   color: var(--fs-text-muted);
-  font-size: var(--fs-text-xs);
+  font-size: var(--fs-font-size-xs);
   font-variant-numeric: tabular-nums;
 }
 
@@ -125,7 +125,7 @@ textarea.control {
 .resultText {
   display: inline-flex;
   align-items: center;
-  font-size: var(--fs-text-2xs);
+  font-size: var(--fs-font-size-2xs);
   font-weight: var(--fs-weight-medium);
   white-space: nowrap;
 }
@@ -153,7 +153,7 @@ textarea.control {
   grid-template-columns: max-content minmax(0, 1fr);
   gap: var(--fs-space-2) var(--fs-space-3);
   margin: 0;
-  font-size: var(--fs-text-xs);
+  font-size: var(--fs-font-size-xs);
 }
 
 .details dt {
@@ -237,7 +237,7 @@ textarea.control {
 .table {
   width: 100%;
   border-collapse: collapse;
-  font-size: var(--fs-text-xs);
+  font-size: var(--fs-font-size-xs);
   font-variant-numeric: tabular-nums;
 }
 
@@ -262,7 +262,7 @@ textarea.control {
   margin: 0;
   padding-left: var(--fs-space-5);
   color: var(--fs-text-muted);
-  font-size: var(--fs-text-sm);
+  font-size: var(--fs-font-size-sm);
 }
 
 @media (max-width: 900px) {

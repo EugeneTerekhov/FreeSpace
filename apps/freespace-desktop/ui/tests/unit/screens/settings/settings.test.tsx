@@ -184,7 +184,7 @@ describe('monitor screen', () => {
     expect(screen.getByText('backup-agent.exe')).toBeInTheDocument();
 
     await user.click(screen.getByRole('button', { name: 'Остановить мониторинг' }));
-    expect(await screen.findByText('Мониторинг завершён')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Запустить мониторинг' })).toBeInTheDocument();
   });
 
   it('appends monitor-tick events to the table', async () => {
@@ -320,7 +320,7 @@ describe('settings tabs', () => {
 
     await user.click(screen.getByRole('tab', { name: 'О программе' }));
     const about = await screen.findByRole('tabpanel', { name: 'О программе' });
-    expect(await within(about).findByText('1.1.0')).toBeInTheDocument();
+    expect(await within(about).findByText('2.1.0')).toBeInTheDocument();
     expect(within(about).getByText('130.0.2849.68')).toBeInTheDocument();
 
     await user.click(screen.getByRole('tab', { name: 'Настройки' }));
@@ -462,8 +462,8 @@ describe('about screen', () => {
   it('shows version, build, WebView2, data directory and licences', async () => {
     renderWithI18n(<About />);
 
-    expect(await screen.findByText('1.1.0')).toBeInTheDocument();
-    expect(screen.getByText('mock-002')).toBeInTheDocument();
+    expect(await screen.findByText('2.1.0')).toBeInTheDocument();
+    expect(screen.getByText('mock')).toBeInTheDocument();
     expect(screen.getByText('130.0.2849.68')).toBeInTheDocument();
     expect(screen.getByText('C:\\FreeSpace\\data')).toBeInTheDocument();
     expect(screen.getByRole('grid', { name: 'Лицензии' })).toBeInTheDocument();

@@ -18,6 +18,16 @@
   background: var(--fs-tree-fill-strong);
 }
 
+/*
+ * Hover must not lighten the surface under the inline share bar: the bar is a
+ * cream wash, and stacking it on the hover surface drops the row text to
+ * 3.63:1 (axe, dark). The bar and an inset ring carry the hover instead.
+ */
+.table [role='row']:hover {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--fs-line-strong);
+}
+
 .table [role='row'][aria-selected='true'] {
   background: var(--fs-selection);
   box-shadow: inset 0 0 0 1px var(--fs-accent-ring);
@@ -51,7 +61,7 @@
 
 .hoverTargetPath {
   font-family: var(--fs-font-mono);
-  font-size: var(--fs-text-2xs);
+  font-size: var(--fs-font-size-2xs);
   line-height: 15px;
   overflow-wrap: anywhere;
 }
